@@ -1,0 +1,18 @@
+{
+  "name": "agent-image-gen",
+  "version": "0.1.0",
+  "description": "Zero-dependency AI Agent skill for text-to-image generation and image editing with Grok Imagine or OpenAI-compatible APIs, with in-chat and local Web configuration.",
+  "license": "MIT",
+  "author": "timeroar",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "config": "node -- scripts/configure.mjs",
+    "config:web": "node scripts/configure.mjs web",
+    "check:repo": "node scripts/check_repo.mjs"
+  }
+}

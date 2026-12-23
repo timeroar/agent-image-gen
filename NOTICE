@@ -1,0 +1,20 @@
+agent-image-gen
+Copyright (c) 2026 timeroar
+
+License: MIT License (see LICENSE).
+
+Repository: https://github.com/timeroar/agent-image-gen
+
+This project contains only original source code. It bundles no third-party
+runtime or development dependencies and uses only the Node.js standard library.
+
+External services and programs that are called but NOT bundled:
+- xAI Grok Imagine API (https://api.x.ai) and OpenAI-compatible image APIs
+  (for example https://api.openai.com). These are remote services governed by
+  their own terms; no code from them is included.
+- Operating-system browser openers used by the temporary Web configuration
+  page: `xdg-open` (Linux/BSD), `open` (macOS), and `cmd start` (Windows).
+
+See THIRD_PARTY_NOTICES.md for details. No release packages have been
+published yet; when they are, they will include LICENSE, NOTICE, and
+THIRD_PARTY_NOTICES.md.

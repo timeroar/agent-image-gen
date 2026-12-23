@@ -1,0 +1,17 @@
+# Runtime configuration and secrets
+.env
+.env.*
+!config.example.env
+.*.env.tmp
+
+# Generated images and logs
+output/
+logs/
+*.log
+
+# Dependencies (none are used, kept for safety)
+node_modules/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
