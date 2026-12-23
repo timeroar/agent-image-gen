@@ -6,7 +6,7 @@ Security fixes are made on the default branch `main` (currently the 0.1.x develo
 
 ## Reporting a vulnerability
 
-Please report vulnerabilities privately through **GitHub Private Vulnerability Reporting**: on the repository page, open the **Security** tab and choose **Report a vulnerability**. Whether this feature is enabled on the public repository has **not been verified**, because the repository has not been created yet.
+Please report vulnerabilities privately through **GitHub Private Vulnerability Reporting**: on the repository page, open the **Security** tab and choose **Report a vulnerability**. Private Vulnerability Reporting is enabled on the public repository (`https://github.com/timeroar/agent-image-gen`).
 
 An additional private contact channel: **TBD** (to be designated by the project owner). No personal email address is published.
 
