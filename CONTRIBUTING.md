@@ -27,6 +27,7 @@ npm run check:repo
 
 - Test only with temporary directories and mock servers. The test suite starts local mock HTTP servers on `127.0.0.1` and uses fake keys; never test against real user data or real paid endpoints.
 - Use fake placeholder keys in examples and tests, never real API keys.
+- If you change `SKILL.md`, `scripts/`, `agents/`, or `config.example.env`, copy the same change into `.plugin/skills/agent-image-gen/`, which is the copy Codex loads when the repository is installed as a plugin. `npm run check:repo` fails when the two differ.
 - Keep the project zero-dependency. If a dependency is truly needed, explain why, review its license for compatibility with MIT, and update [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Do not submit

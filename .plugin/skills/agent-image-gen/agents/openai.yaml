@@ -1,0 +1,4 @@
+interface:
+  display_name: "agent-image-gen"
+  short_description: "Generate and edit images via Grok Imagine or OpenAI-compatible APIs"
+  default_prompt: "Use $agent-image-gen to create an image or edit the supplied image as requested."
