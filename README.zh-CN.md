@@ -30,6 +30,23 @@
 git clone https://github.com/timeroar/agent-image-gen.git ~/.codex/skills/agent-image-gen
 ```
 
+也可以使用 Skills CLI 安装，适用于 Codex 以及其他支持 Agent Skills 的 Agent：
+
+```bash
+npx skills add timeroar/agent-image-gen
+```
+
+### 作为 Codex 插件安装
+
+本仓库同时是一个 Codex 插件市场。添加市场并安装插件：
+
+```bash
+codex plugin marketplace add timeroar/agent-image-gen
+codex plugin add agent-image-gen@timeroar
+```
+
+以插件方式安装时，Codex 从 `.plugin/skills/agent-image-gen/` 加载技能。该目录是根目录 `SKILL.md`、`scripts/`、`agents/` 和 `config.example.env` 的副本，配置保存在该副本 `SKILL.md` 同级的 `.env` 文件中。如果副本与根目录文件不一致，`npm run check:repo` 会报错。
+
 仓库地址：<https://github.com/timeroar/agent-image-gen>。技能说明位于 `SKILL.md`，展示元数据位于 `agents/openai.yaml`。
 
 ## 配置方式
@@ -141,7 +158,7 @@ npm test
 npm run check:repo
 ```
 
-`npm test` 使用本地回环 mock 服务与假密钥测试生图/改图、CLI 配置与 Web 配置页。`npm run check:repo` 检查必备开源文件、语法、格式、禁止品牌词、疑似密钥、本机路径与邮箱。
+`npm test` 使用本地回环 mock 服务与假密钥测试生图/改图、CLI 配置与 Web 配置页。`npm run check:repo` 检查必备开源文件、语法、格式、禁止品牌词、疑似密钥、本机路径与邮箱，并检查 `.plugin/skills/agent-image-gen/` 下的插件副本与根目录技能文件一致。
 
 ## 参与贡献与安全
 

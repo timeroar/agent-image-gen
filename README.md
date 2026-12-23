@@ -30,6 +30,23 @@ Copy this repository (or the skill folder) into your agent's skills directory as
 git clone https://github.com/timeroar/agent-image-gen.git ~/.codex/skills/agent-image-gen
 ```
 
+You can also install it with the Skills CLI, which works with Codex and other agents that support Agent Skills:
+
+```bash
+npx skills add timeroar/agent-image-gen
+```
+
+### Install as a Codex plugin
+
+The repository is also a Codex plugin marketplace. Add the marketplace and install the plugin:
+
+```bash
+codex plugin marketplace add timeroar/agent-image-gen
+codex plugin add agent-image-gen@timeroar
+```
+
+When installed as a plugin, Codex loads the skill from `.plugin/skills/agent-image-gen/`. That folder is a copy of the root `SKILL.md`, `scripts/`, `agents/`, and `config.example.env`, and configuration is stored in a `.env` file next to that copy of `SKILL.md`. `npm run check:repo` fails if the copy drifts from the root files.
+
 Repository: <https://github.com/timeroar/agent-image-gen>. The skill is described by `SKILL.md`; `agents/openai.yaml` provides the display metadata.
 
 ## Configuration
@@ -141,7 +158,7 @@ npm test
 npm run check:repo
 ```
 
-`npm test` runs the generation, configuration CLI, and Web page tests against local mock servers with fake keys. `npm run check:repo` checks required files, syntax, formatting, forbidden brand terms, possible secrets, private paths, and email addresses.
+`npm test` runs the generation, configuration CLI, and Web page tests against local mock servers with fake keys. `npm run check:repo` checks required files, syntax, formatting, forbidden brand terms, possible secrets, private paths, and email addresses, and that the plugin copy under `.plugin/skills/agent-image-gen/` matches the root skill files.
 
 ## Contributing and security
 

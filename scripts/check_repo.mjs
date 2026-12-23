@@ -78,6 +78,43 @@ for (const path of files) {
   }
 }
 
+// Plugin packaging: plugin.json, the repo marketplace, and the plugin copy of the skill
+// under .plugin/skills/agent-image-gen must stay consistent with the root skill files.
+const pluginSkillFiles = [
+  'SKILL.md', 'config.example.env', 'agents/openai.yaml',
+  'scripts/generate_image.mjs', 'scripts/configure.mjs', 'scripts/configure_web.mjs',
+  'scripts/config_lib.mjs', 'scripts/check_repo.mjs',
+];
+for (const file of ['.plugin/plugin.json', '.agents/plugins/marketplace.json', ...pluginSkillFiles.map((f) => '.plugin/skills/agent-image-gen/' + f)]) {
+  try { if (!statSync(join(root, file)).isFile()) problems.push('required path is not a file: ' + file); }
+  catch { problems.push('missing required file: ' + file); }
+}
+try {
+  const plugin = JSON.parse(readFileSync(join(root, '.plugin/plugin.json'), 'utf8'));
+  const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  if (plugin.name !== 'agent-image-gen') problems.push('.plugin/plugin.json name must be agent-image-gen');
+  if (plugin.version !== pkg.version) problems.push('.plugin/plugin.json version must match package.json version');
+  if (plugin.license !== 'MIT') problems.push('.plugin/plugin.json license must be MIT');
+  const marketplace = JSON.parse(readFileSync(join(root, '.agents/plugins/marketplace.json'), 'utf8'));
+  const entry = (marketplace.plugins || []).find((item) => item.name === 'agent-image-gen');
+  if (!marketplace.name) problems.push('.agents/plugins/marketplace.json must have a marketplace name');
+  if (!entry) problems.push('.agents/plugins/marketplace.json must list agent-image-gen');
+} catch (error) {
+  problems.push('could not verify plugin manifests: ' + error.message);
+}
+for (const file of pluginSkillFiles) {
+  try {
+    const a = readFileSync(join(root, file));
+    const b = readFileSync(join(root, '.plugin/skills/agent-image-gen', file));
+    if (!a.equals(b)) problems.push('.plugin/skills/agent-image-gen/' + file + ' differs from ' + file + ' (keep the plugin copy in sync)');
+  } catch { /* missing files are reported above */ }
+}
+try {
+  const listed = walk(join(root, '.plugin/skills')).map((path) => relative(join(root, '.plugin/skills/agent-image-gen'), path).split('\\').join('/')).sort();
+  const expected = [...pluginSkillFiles].sort();
+  if (JSON.stringify(listed) !== JSON.stringify(expected)) problems.push('.plugin/skills/ must contain only .plugin/skills/agent-image-gen with the mirrored skill files');
+} catch { problems.push('missing .plugin/skills/ directory'); }
+
 try {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
   if (pkg.name !== 'agent-image-gen') problems.push('package.json name must be agent-image-gen');
