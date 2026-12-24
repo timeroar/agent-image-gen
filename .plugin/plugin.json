@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-image-gen",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency AI Agent skill for text-to-image generation and image editing with Grok Imagine or OpenAI-compatible APIs, with in-chat and local Web configuration.",
   "author": {
     "name": "timeroar",
