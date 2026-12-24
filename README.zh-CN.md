@@ -1,27 +1,73 @@
-# agent-image-gen
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg">
+    <img src="docs/readme/hero-light.svg" width="900" alt="agent-image-gen">
+  </picture>
+  <br>
+  <strong>在 Agent 里生图、改图，在聊天内或本地 Web 页完成配置。</strong>
+</p>
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+<p align="center">
+  <a href="README.md">English</a> &nbsp; / &nbsp; <strong>简体中文</strong>
+</p>
 
-零依赖的 AI Agent（如 Codex）通用生图技能插件，支持通过 **Grok Imagine** 或任意 **OpenAI 兼容** 生图接口完成文生图与图改图。支持**在聊天内直接配置与校验**，以及**一键拉起临时本地 Web 配置页**，无需手工编辑 `.env` 文件。
+<p align="center">
+  <a href="https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0"><img src="docs/readme/platform.svg" width="547" alt="agent-image-gen v0.1.0 · Node.js >= 20.6 · 零依赖 · Agent Skills / Codex · MIT"></a>
+</p>
 
-- 当前版本：`0.1.0`（尚未发布）
-- 发布产物：目前尚未公开发布。后续发布时，发布包与校验值文件将列在发布页；发布包不提供签名。
+<p align="center">
+  <a href="#安装"><img src="docs/readme/install-zh-CN.svg" height="40" alt="安装"></a>
+  &nbsp;
+  <a href="https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/agent-image-gen-0.1.0.zip"><img src="docs/readme/download-zh-CN.svg" height="40" alt="下载 v0.1.0 ZIP"></a>
+</p>
+
+<p align="center">
+  <a href="#功能特点">功能</a> · <a href="#安装">安装</a> · <a href="#配置方式">配置</a> · <a href="#使用示例">使用</a> · <a href="#安全边界与注意事项">安全</a> · <a href="#项目文档">文档</a>
+</p>
+
+agent-image-gen 是零依赖的 AI Agent（如 Codex）通用生图技能插件，支持通过 **Grok Imagine** 或任意 **OpenAI 兼容** 生图接口完成文生图与图改图。支持**在聊天内直接配置与校验**，以及**一键拉起临时本地 Web 配置页**，无需手工编辑 `.env` 文件。
+
+- 当前版本：`0.1.0`
+- 发布版本：[v0.1.0](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0)。发布包不提供签名。
 - 许可证：[MIT](LICENSE)，版权所有 (c) 2026 timeroar
 
 ## 功能特点
 
-- 文生图与图改图（单张 PNG / JPEG / WebP 原图），支持 Grok Imagine 与 OpenAI 兼容协议。
-- 聊天内配置命令行：`status`、`set`、`check`（别名 `test`）、`reset`、`web`。
-- 临时本地 Web 配置页：仅监听 `127.0.0.1` 随机空闲端口，使用一次性随机访问 token 鉴权，保存或取消后自动退出，不常驻后台。
-- 安全默认策略：不跟随重定向、不自动重试计费请求、上游错误信息脱敏 API Key、64 MiB 响应上限、图片魔数校验、配置文件与输出文件使用严格权限。
-- 零第三方依赖，仅使用 Node.js 内置模块。
+下方卡片为示意图，不是截图。
 
-## 环境要求
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/readme/generate-zh-CN.svg" width="400" alt="示意图：提示词生成一张雪山中的柴犬图片；同一张图加上改图提示词后，背景变为海边日落。">
+      <h3>文生图与图改图</h3>
+      <p>根据提示词生成图片，或编辑一张 PNG / JPEG / WebP 原图，支持 Grok Imagine 与 OpenAI 兼容协议。</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/readme/chat-zh-CN.svg" width="400" alt="示意图：在聊天中要求配置 OpenAI 兼容接口，随后执行 configure.mjs 的 set、check 与 status 命令，只显示脱敏后的密钥。">
+      <h3>在聊天内配置</h3>
+      <p>直接告诉 Agent 需要配置生图服务即可。配置命令行提供 <code>status</code>、<code>set</code>、<code>check</code>（别名 <code>test</code>）、<code>reset</code> 和 <code>web</code>，绝不输出明文密钥。</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/readme/web-zh-CN.svg" width="400" alt="示意图：127.0.0.1 上的浏览器窗口，包含服务商选择、Base URL、以圆点遮盖的 API Key 输入框、模型、超时，以及「取消并退出」和「保存并退出」按钮。">
+      <h3>临时本地 Web 配置页</h3>
+      <p>一条命令即可打开配置页：仅监听 <code>127.0.0.1</code> 随机空闲端口，使用一次性随机访问 token 鉴权，保存或取消后自动退出，不常驻后台。</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/readme/safety-zh-CN.svg" width="400" alt="示意图：安全默认策略清单，以及代替 npm 依赖使用的 Node.js 内置模块。">
+      <h3>安全默认策略，零依赖</h3>
+      <p>不跟随重定向、不自动重试计费请求、上游错误信息脱敏 API Key、64 MiB 响应上限、图片魔数校验、配置文件与输出文件使用严格权限。仅使用 Node.js 内置模块，零第三方依赖。</p>
+    </td>
+  </tr>
+</table>
+
+## 安装
+
+环境要求：
 
 - Node.js >= 20.6.0
 - xAI Grok Imagine 或 OpenAI 兼容生图服务的 API Key
-
-## 安装（Codex / AI Agent）
 
 将本仓库（或技能目录）放到 Agent 的技能目录中并命名为 `agent-image-gen`，例如：
 
@@ -47,6 +93,12 @@ codex plugin add agent-image-gen@timeroar
 
 以插件方式安装时，Codex 从 `.plugin/skills/agent-image-gen/` 加载技能。该目录是根目录 `SKILL.md`、`scripts/`、`agents/` 和 `config.example.env` 的副本，配置保存在该副本 `SKILL.md` 同级的 `.env` 文件中。如果副本与根目录文件不一致，`npm run check:repo` 会报错。
 
+### 发布包
+
+[v0.1.0 发布](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0)提供 [agent-image-gen-0.1.0.zip](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/agent-image-gen-0.1.0.zip)。解压后，将 `agent-image-gen-0.1.0/` 目录中的内容复制到 Agent 的技能目录并命名为 `agent-image-gen`，也可以在解压出的目录上使用上述任一安装方式。
+
+发布包不提供签名，内含 `LICENSE`、`NOTICE` 和 `THIRD_PARTY_NOTICES.md`。请将下载文件的 SHA-256 校验值与 [SHA256SUMS](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/SHA256SUMS) 比对。
+
 仓库地址：<https://github.com/timeroar/agent-image-gen>。技能说明位于 `SKILL.md`，展示元数据位于 `agents/openai.yaml`。
 
 ## 配置方式
@@ -67,6 +119,9 @@ printf '%s' "$MY_IMAGE_API_KEY" | node -- scripts/configure.mjs set --api-key-st
 node -- scripts/configure.mjs check
 ```
 
+<details>
+<summary><strong>配置命令一览</strong></summary>
+
 | 命令 | 说明 |
 | --- | --- |
 | `status [--json]` | 查看服务商、Base URL、模型、返回格式、超时、输出目录、日志文件、`.env` 路径与脱敏后的密钥状态（如 `sk-...1234`），绝不输出明文密钥。 |
@@ -76,6 +131,8 @@ node -- scripts/configure.mjs check
 | `reset --unset <KEY>` | 移除指定配置项。 |
 | `reset --all` | 恢复为安全模板默认值。 |
 | `web` | 启动临时本地 Web 配置页。 |
+
+</details>
 
 建议优先使用 `--api-key-env` 或 `--api-key-stdin`，避免密钥通过 `--api-key <key>` 留在 Shell 历史中。`set` 会保留原有注释和无关配置项，采用原子写入，并在 POSIX 系统上设为 `0600` 权限。
 
@@ -105,7 +162,8 @@ node scripts/generate_image.mjs --image "/path/to/source.png" --prompt "把背�
 
 脚本以 JSON 输出模型名与图片元数据（本地保存的 `file_path`，或服务商返回的临时 `url`）。
 
-### 支持的参数
+<details>
+<summary><strong>支持的参数</strong></summary>
 
 | 参数 | 适用协议 | 说明 |
 | --- | --- | --- |
@@ -117,7 +175,10 @@ node scripts/generate_image.mjs --image "/path/to/source.png" --prompt "把背�
 | `--size`、`--quality`、`--background`、`--output-format`、`--style`、`--moderation`、`--output-compression` | OpenAI | OpenAI Images 专用参数 |
 | `--json <object>` | 两者 | 附加字段；禁止覆盖 prompt、model、密钥或接口地址 |
 
-### 配置变量一览
+</details>
+
+<details>
+<summary><strong>配置变量一览</strong></summary>
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -135,6 +196,8 @@ node scripts/generate_image.mjs --image "/path/to/source.png" --prompt "把背�
 | `OPENAI_IMAGE_MODEL` | `gpt-image-2` | OpenAI 兼容默认模型 |
 
 完整模板见 `config.example.env`。进程环境变量优先级高于 `.env`。
+
+</details>
 
 ## 安全边界与注意事项
 
@@ -160,12 +223,12 @@ npm run check:repo
 
 `npm test` 使用本地回环 mock 服务与假密钥测试生图/改图、CLI 配置与 Web 配置页。`npm run check:repo` 检查必备开源文件、语法、格式、禁止品牌词、疑似密钥、本机路径与邮箱，并检查 `.plugin/skills/agent-image-gen/` 下的插件副本与根目录技能文件一致。
 
-## 参与贡献与安全
-
-- [CONTRIBUTING.md](CONTRIBUTING.md)
-- [SECURITY.md](SECURITY.md)
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-
 ## 许可证
 
 本项目自有代码采用 [MIT 许可证](LICENSE)（Copyright (c) 2026 timeroar）。项目不含第三方源码与依赖；未捆绑的外部接口与系统工具各自适用其原有条款。
+
+## 项目文档
+
+[贡献说明](CONTRIBUTING.md) · [安全说明](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md) · [版权声明 NOTICE](NOTICE) · [第三方说明](THIRD_PARTY_NOTICES.md) · [技能说明](SKILL.md)
+
+<p align="center"><a href="https://github.com/timeroar/agent-image-gen">timeroar / agent-image-gen</a> · <a href="https://github.com/timeroar/agent-image-gen/releases">Releases</a> · <a href="README.md">English</a></p>

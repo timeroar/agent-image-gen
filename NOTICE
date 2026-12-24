@@ -15,6 +15,5 @@ External services and programs that are called but NOT bundled:
 - Operating-system browser openers used by the temporary Web configuration
   page: `xdg-open` (Linux/BSD), `open` (macOS), and `cmd start` (Windows).
 
-See THIRD_PARTY_NOTICES.md for details. No release packages have been
-published yet; when they are, they will include LICENSE, NOTICE, and
-THIRD_PARTY_NOTICES.md.
+See THIRD_PARTY_NOTICES.md for details. Release packages include LICENSE,
+NOTICE, and THIRD_PARTY_NOTICES.md.

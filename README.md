@@ -1,27 +1,73 @@
-# agent-image-gen
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg">
+    <img src="docs/readme/hero-light.svg" width="900" alt="agent-image-gen">
+  </picture>
+  <br>
+  <strong>Generate and edit images from your agent. Configure it in chat or in a local Web page.</strong>
+</p>
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+<p align="center">
+  <strong>English</strong> &nbsp; / &nbsp; <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-A zero-dependency image generation skill for AI Agents such as Codex. It generates images from text and edits supplied images through **Grok Imagine** or any **OpenAI-compatible** Images API, and it can be configured **directly in the chat** or through a **one-click temporary local Web page**, so you never have to edit `.env` by hand.
+<p align="center">
+  <a href="https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0"><img src="docs/readme/platform.svg" width="547" alt="agent-image-gen v0.1.0 · Node.js >= 20.6 · Zero dependencies · Agent Skills / Codex · MIT"></a>
+</p>
 
-- Current version: `0.1.0` (not yet released)
-- Releases: none published yet. When releases exist, packages and their checksums will be listed on the release page. Releases are not signed.
+<p align="center">
+  <a href="#install"><img src="docs/readme/install-en.svg" height="40" alt="Install"></a>
+  &nbsp;
+  <a href="https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/agent-image-gen-0.1.0.zip"><img src="docs/readme/download-en.svg" height="40" alt="Download v0.1.0 ZIP"></a>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#configuration">Configuration</a> · <a href="#usage">Usage</a> · <a href="#security-boundaries-and-notes">Security</a> · <a href="#docs">Docs</a>
+</p>
+
+agent-image-gen is a zero-dependency image generation skill for AI Agents such as Codex. It generates images from text and edits supplied images through **Grok Imagine** or any **OpenAI-compatible** Images API, and it can be configured **directly in the chat** or through a **one-click temporary local Web page**, so you never have to edit `.env` by hand.
+
+- Current version: `0.1.0`
+- Release: [v0.1.0](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0). Release packages are not signed.
 - License: [MIT](LICENSE), Copyright (c) 2026 timeroar
 
 ## Features
 
-- Text-to-image and image editing (one PNG/JPEG/WebP source image) with Grok Imagine or OpenAI-compatible endpoints.
-- In-chat configuration CLI: `status`, `set`, `check` (alias `test`), `reset`, `web`.
-- Temporary local Web configuration page bound to `127.0.0.1`, protected by a random token, that exits after saving or cancelling.
-- Safety defaults: no redirects, no automatic retries of paid requests, API keys redacted from errors, response size limits, image signature checks, restrictive file permissions.
-- No npm dependencies; only Node.js built-in modules.
+The cards below are illustrations, not screenshots.
 
-## Requirements
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/readme/generate-en.svg" width="400" alt="Illustration: a prompt produces an image of a Shiba Inu in snowy mountains; the same image plus an edit prompt produces a seaside sunset version.">
+      <h3>Text-to-image and image editing</h3>
+      <p>Generate images from a prompt, or edit one PNG/JPEG/WebP source image, with Grok Imagine or OpenAI-compatible endpoints.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/readme/chat-en.svg" width="400" alt="Illustration: a chat request to configure an OpenAI-compatible API, followed by configure.mjs set, check, and status commands that show only the masked key.">
+      <h3>Configure in the chat</h3>
+      <p>Ask your agent to set up the provider. The configuration CLI offers <code>status</code>, <code>set</code>, <code>check</code> (alias <code>test</code>), <code>reset</code>, and <code>web</code>, and never prints plaintext keys.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/readme/web-en.svg" width="400" alt="Illustration: a browser window on 127.0.0.1 with provider choice, Base URL, a masked API Key field, model, timeout, and Cancel &amp; Exit and Save &amp; Exit buttons.">
+      <h3>Temporary local Web page</h3>
+      <p>One command opens a configuration page bound to <code>127.0.0.1</code> and protected by a random token. It exits after saving or cancelling.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/readme/safety-en.svg" width="400" alt="Illustration: a checklist of safety defaults and the Node.js built-in modules used instead of npm dependencies.">
+      <h3>Safe defaults, zero dependencies</h3>
+      <p>No redirects, no automatic retries of paid requests, API keys redacted from errors, response size limits, image signature checks, and restrictive file permissions. Only Node.js built-in modules are used.</p>
+    </td>
+  </tr>
+</table>
+
+## Install
+
+Requirements:
 
 - Node.js >= 20.6.0
 - An API key for xAI Grok Imagine or an OpenAI-compatible image provider
-
-## Installation for Codex / AI Agents
 
 Copy this repository (or the skill folder) into your agent's skills directory as `agent-image-gen`, for example:
 
@@ -47,6 +93,12 @@ codex plugin add agent-image-gen@timeroar
 
 When installed as a plugin, Codex loads the skill from `.plugin/skills/agent-image-gen/`. That folder is a copy of the root `SKILL.md`, `scripts/`, `agents/`, and `config.example.env`, and configuration is stored in a `.env` file next to that copy of `SKILL.md`. `npm run check:repo` fails if the copy drifts from the root files.
 
+### Release package
+
+The [v0.1.0 release](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0) provides [agent-image-gen-0.1.0.zip](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/agent-image-gen-0.1.0.zip). Extract it and copy the contents of the `agent-image-gen-0.1.0/` folder into your agent's skills directory as `agent-image-gen`, or install it from the extracted folder with one of the methods above.
+
+The package is unsigned. It includes `LICENSE`, `NOTICE`, and `THIRD_PARTY_NOTICES.md`. Compare the SHA-256 hash of your download with [SHA256SUMS](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/SHA256SUMS).
+
 Repository: <https://github.com/timeroar/agent-image-gen>. The skill is described by `SKILL.md`; `agents/openai.yaml` provides the display metadata.
 
 ## Configuration
@@ -67,6 +119,9 @@ printf '%s' "$MY_IMAGE_API_KEY" | node -- scripts/configure.mjs set --api-key-st
 node -- scripts/configure.mjs check
 ```
 
+<details>
+<summary><strong>Configuration CLI commands</strong></summary>
+
 | Command | Description |
 | --- | --- |
 | `status [--json]` | Show provider, Base URL, model, response format, timeout, output directory, log file, `.env` path, and masked key status (for example `sk-...1234`). Never prints plaintext keys. |
@@ -76,6 +131,8 @@ node -- scripts/configure.mjs check
 | `reset --unset <KEY>` | Remove a specific field. |
 | `reset --all` | Restore the safe template defaults. |
 | `web` | Launch the temporary local Web configuration page. |
+
+</details>
 
 Prefer `--api-key-env` or `--api-key-stdin`: a key passed with `--api-key <key>` may be stored in shell history. `set` preserves comments and unrelated keys, writes atomically, and sets `0600` permissions on POSIX.
 
@@ -105,7 +162,8 @@ node scripts/generate_image.mjs --image "/path/to/source.png" --prompt "把背�
 
 The script prints JSON with the model and image metadata (saved `file_path`, or a temporary `url` when the provider returns URLs).
 
-### Supported parameters
+<details>
+<summary><strong>Supported parameters</strong></summary>
 
 | Parameter | Applies to | Description |
 | --- | --- | --- |
@@ -117,7 +175,10 @@ The script prints JSON with the model and image metadata (saved `file_path`, or 
 | `--size`, `--quality`, `--background`, `--output-format`, `--style`, `--moderation`, `--output-compression` | OpenAI | OpenAI Images parameters |
 | `--json <object>` | both | Extra fields; cannot override prompt, model, key, or endpoint |
 
-### Configuration variables
+</details>
+
+<details>
+<summary><strong>Configuration variables</strong></summary>
 
 | Variable | Default | Description |
 | --- | --- | --- |
@@ -135,6 +196,8 @@ The script prints JSON with the model and image metadata (saved `file_path`, or 
 | `OPENAI_IMAGE_MODEL` | `gpt-image-2` | OpenAI-compatible model |
 
 See `config.example.env` for a template. Process environment variables take precedence over `.env`.
+
+</details>
 
 ## Security boundaries and notes
 
@@ -160,12 +223,12 @@ npm run check:repo
 
 `npm test` runs the generation, configuration CLI, and Web page tests against local mock servers with fake keys. `npm run check:repo` checks required files, syntax, formatting, forbidden brand terms, possible secrets, private paths, and email addresses, and that the plugin copy under `.plugin/skills/agent-image-gen/` matches the root skill files.
 
-## Contributing and security
-
-- [CONTRIBUTING.md](CONTRIBUTING.md)
-- [SECURITY.md](SECURITY.md)
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-
 ## License
 
 Original code is licensed under the [MIT License](LICENSE), Copyright (c) 2026 timeroar. The project includes no third-party code. External APIs and operating-system tools are not bundled and keep their own terms.
+
+## Docs
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [NOTICE](NOTICE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Skill instructions](SKILL.md)
+
+<p align="center"><a href="https://github.com/timeroar/agent-image-gen">timeroar / agent-image-gen</a> · <a href="https://github.com/timeroar/agent-image-gen/releases">Releases</a> · <a href="README.zh-CN.md">简体中文</a></p>
