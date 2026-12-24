@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { Script } from 'node:vm';
 
 const cli = fileURLToPath(new URL('../scripts/configure.mjs', import.meta.url));
 const webScript = fileURLToPath(new URL('../scripts/configure_web.mjs', import.meta.url));
@@ -187,4 +188,18 @@ test('idle timeout shuts the server down', async context => {
   const exit = await waitExit(a.exited, 6000);
   assert.equal(exit.code, 0);
   assert.match(a.output(), /CONFIG_WEB_EXIT idle-timeout/);
+});
+
+test('root and plugin pages close the inline script and serve valid JavaScript', async context => {
+  for (const path of ['../scripts/configure_web.mjs', '../.plugin/skills/agent-image-gen/scripts/configure_web.mjs']) {
+    const command = fileURLToPath(new URL(path, import.meta.url));
+    const a = await startWeb(context, [], command);
+    const page = await raw(a.port, { path: '/?token=' + a.token });
+    assert.equal(page.status, 200);
+    assert.ok(page.body.includes('</script>'), path);
+    assert.ok(!page.body.includes('<\\/script>'), path);
+    const inlineScript = page.body.match(/<script>([\s\S]*?)<\/script>/);
+    assert.ok(inlineScript, path);
+    assert.doesNotThrow(() => new Script(inlineScript[1]), path);
+  }
 });

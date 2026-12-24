@@ -255,7 +255,7 @@ $('cancel').addEventListener('click',function(){
 fetch('/api/cancel',{method:'POST',headers:headers('application/json'),body:'{}',cache:'no-store'}).then(function(){finish('已取消，配置页已退出。/ Cancelled. The configuration server has exited.')}).catch(function(){finish('配置页已退出。/ The configuration server has exited.')});
 });
 })();
-<\/script>
+</script>
 </body>
 </html>
 `;
