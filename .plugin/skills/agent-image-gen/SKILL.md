@@ -65,6 +65,8 @@ node scripts/configure.mjs web
 
 This starts a temporary server on `127.0.0.1` at a random free port, prints a local URL containing a random one-time access token, and opens the default browser (add `--no-open` to only print the URL). The user picks Grok Imagine or OpenAI-compatible, fills in Base URL, API Key, model, response format, timeout, output directory, and log file, then clicks "Save & Exit" or "Cancel & Exit". Saved keys are never sent back to the browser; leaving a key field blank keeps the existing key, and a checkbox clears a saved key. The server exits right after saving or cancelling, and after 10 minutes of inactivity (`--idle-timeout <seconds>`). Afterwards run `node -- scripts/configure.mjs check` and report the masked status.
 
+The segmented control shows only the selected provider's settings. Saving keeps edits to both providers. Use **Browse** to choose the output directory and log file in system dialogs, or enter paths manually if dialogs are unavailable.
+
 If the environment cannot open a browser or bind a local port (for example a remote sandbox), fall back to Option A.
 
 ## Command

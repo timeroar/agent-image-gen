@@ -12,13 +12,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0"><img src="docs/readme/platform.svg" width="547" alt="agent-image-gen v0.1.0 · Node.js >= 20.6 · Zero dependencies · Agent Skills / Codex · MIT"></a>
+  <a href="https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.1"><img src="docs/readme/platform.svg" width="547" alt="agent-image-gen v0.1.1 · Node.js >= 20.6 · Zero dependencies · Agent Skills / Codex · MIT"></a>
 </p>
 
 <p align="center">
   <a href="#install"><img src="docs/readme/install-en.svg" height="40" alt="Install"></a>
   &nbsp;
-  <a href="https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/agent-image-gen-0.1.0.zip"><img src="docs/readme/download-en.svg" height="40" alt="Download v0.1.0 ZIP"></a>
+  <a href="https://github.com/timeroar/agent-image-gen/releases/download/v0.1.1/agent-image-gen-0.1.1.zip"><img src="docs/readme/download-en.svg" height="40" alt="Download v0.1.1 ZIP"></a>
 </p>
 
 <p align="center">
@@ -27,8 +27,8 @@
 
 agent-image-gen is a zero-dependency image generation skill for AI Agents such as Codex. It generates images from text and edits supplied images through **Grok Imagine** or any **OpenAI-compatible** Images API, and it can be configured **directly in the chat** or through a **one-click temporary local Web page**, so you never have to edit `.env` by hand.
 
-- Current version: `0.1.0`
-- Release: [v0.1.0](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0). Release packages are not signed.
+- Current version: `0.1.1`
+- Release: [v0.1.1](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.1). Release packages are not signed.
 - License: [MIT](LICENSE), Copyright (c) 2026 timeroar
 
 ## Features
@@ -95,9 +95,9 @@ When installed as a plugin, Codex loads the skill from `.plugin/skills/agent-ima
 
 ### Release package
 
-The [v0.1.0 release](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0) provides [agent-image-gen-0.1.0.zip](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/agent-image-gen-0.1.0.zip). Extract it and copy the contents of the `agent-image-gen-0.1.0/` folder into your agent's skills directory as `agent-image-gen`, or install it from the extracted folder with one of the methods above.
+The [v0.1.1 release](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.1) provides [agent-image-gen-0.1.1.zip](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.1/agent-image-gen-0.1.1.zip). Extract it and copy the contents of the `agent-image-gen-0.1.1/` folder into your agent's skills directory as `agent-image-gen`, or install it from the extracted folder with one of the methods above.
 
-The package is unsigned. It includes `LICENSE`, `NOTICE`, and `THIRD_PARTY_NOTICES.md`. Compare the SHA-256 hash of your download with [SHA256SUMS](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/SHA256SUMS).
+The package is unsigned. It includes `LICENSE`, `NOTICE`, and `THIRD_PARTY_NOTICES.md`. Compare the SHA-256 hash of your download with [SHA256SUMS](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.1/SHA256SUMS).
 
 Repository: <https://github.com/timeroar/agent-image-gen>. The skill is described by `SKILL.md`; `agents/openai.yaml` provides the display metadata.
 
@@ -144,7 +144,11 @@ npm run config:web
 node scripts/configure.mjs web
 ```
 
-The command prints a local URL containing a random access token and opens your default browser (use `--no-open` to only print it). On the page you can switch between Grok Imagine and OpenAI-compatible, and set Base URL, API Key, model, Grok response format, timeout, output directory, and log file. Click **Save & Exit** or **Cancel & Exit**. Saved keys are never displayed; leaving a key field blank keeps the existing key, and a checkbox clears it. The server exits right after saving or cancelling, or after 10 minutes of inactivity (`--idle-timeout <seconds>`).
+The command prints a local URL containing a random access token and opens your default browser (use `--no-open` to only print it). Use the segmented control to switch between Grok Imagine and OpenAI-compatible. Only the selected provider’s settings are visible, and **Save & Exit** saves edits to both providers.
+
+Set the Base URL, API key, model, Grok response format and timeout. Click **Browse** next to the output directory or log file to open the system dialog, or type the path manually if the dialog is unavailable. Saved keys are never displayed. Leave a key field blank to keep the existing key or select its checkbox to clear it.
+
+The server exits when you click **Save & Exit** or **Cancel & Exit**, or after 10 minutes of inactivity (`--idle-timeout <seconds>`).
 
 ## Usage
 
@@ -211,6 +215,7 @@ See `config.example.env` for a template. Process environment variables take prec
 
 - xAI Grok Imagine API and OpenAI-compatible image APIs are called over HTTPS and are not bundled.
 - The Web page uses the operating system's browser opener (`xdg-open`, `open`, or `cmd start`), which is not bundled.
+- **Browse** uses PowerShell and Windows Forms on Windows, `osascript` on macOS, or `zenity` or `kdialog` on a Linux desktop.
 
 See [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

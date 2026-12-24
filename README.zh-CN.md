@@ -12,13 +12,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0"><img src="docs/readme/platform.svg" width="547" alt="agent-image-gen v0.1.0 · Node.js >= 20.6 · 零依赖 · Agent Skills / Codex · MIT"></a>
+  <a href="https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.1"><img src="docs/readme/platform.svg" width="547" alt="agent-image-gen v0.1.1 · Node.js >= 20.6 · 零依赖 · Agent Skills / Codex · MIT"></a>
 </p>
 
 <p align="center">
   <a href="#安装"><img src="docs/readme/install-zh-CN.svg" height="40" alt="安装"></a>
   &nbsp;
-  <a href="https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/agent-image-gen-0.1.0.zip"><img src="docs/readme/download-zh-CN.svg" height="40" alt="下载 v0.1.0 ZIP"></a>
+  <a href="https://github.com/timeroar/agent-image-gen/releases/download/v0.1.1/agent-image-gen-0.1.1.zip"><img src="docs/readme/download-zh-CN.svg" height="40" alt="下载 v0.1.1 ZIP"></a>
 </p>
 
 <p align="center">
@@ -27,8 +27,8 @@
 
 agent-image-gen 是零依赖的 AI Agent（如 Codex）通用生图技能插件，支持通过 **Grok Imagine** 或任意 **OpenAI 兼容** 生图接口完成文生图与图改图。支持**在聊天内直接配置与校验**，以及**一键拉起临时本地 Web 配置页**，无需手工编辑 `.env` 文件。
 
-- 当前版本：`0.1.0`
-- 发布版本：[v0.1.0](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0)。发布包不提供签名。
+- 当前版本：`0.1.1`
+- 发布版本：[v0.1.1](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.1)。发布包不提供签名。
 - 许可证：[MIT](LICENSE)，版权所有 (c) 2026 timeroar
 
 ## 功能特点
@@ -95,9 +95,9 @@ codex plugin add agent-image-gen@timeroar
 
 ### 发布包
 
-[v0.1.0 发布](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.0)提供 [agent-image-gen-0.1.0.zip](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/agent-image-gen-0.1.0.zip)。解压后，将 `agent-image-gen-0.1.0/` 目录中的内容复制到 Agent 的技能目录并命名为 `agent-image-gen`，也可以在解压出的目录上使用上述任一安装方式。
+[v0.1.1 发布](https://github.com/timeroar/agent-image-gen/releases/tag/v0.1.1)提供 [agent-image-gen-0.1.1.zip](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.1/agent-image-gen-0.1.1.zip)。解压后，将 `agent-image-gen-0.1.1/` 目录中的内容复制到 Agent 的技能目录并命名为 `agent-image-gen`，也可以在解压出的目录上使用上述任一安装方式。
 
-发布包不提供签名，内含 `LICENSE`、`NOTICE` 和 `THIRD_PARTY_NOTICES.md`。请将下载文件的 SHA-256 校验值与 [SHA256SUMS](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.0/SHA256SUMS) 比对。
+发布包不提供签名，内含 `LICENSE`、`NOTICE` 和 `THIRD_PARTY_NOTICES.md`。请将下载文件的 SHA-256 校验值与 [SHA256SUMS](https://github.com/timeroar/agent-image-gen/releases/download/v0.1.1/SHA256SUMS) 比对。
 
 仓库地址：<https://github.com/timeroar/agent-image-gen>。技能说明位于 `SKILL.md`，展示元数据位于 `agents/openai.yaml`。
 
@@ -144,7 +144,11 @@ npm run config:web
 node scripts/configure.mjs web
 ```
 
-命令会在 `127.0.0.1` 随机空闲端口启动临时页面，打印带一次性随机 token 的本地链接并尝试打开默认浏览器（加 `--no-open` 可仅打印链接）。在页面中可切换 Grok Imagine / OpenAI 兼容协议，填写 Base URL、API Key、模型、Grok 返回格式、超时、输出目录与日志文件，点击「保存并退出」或「取消并退出」。已保存的密钥不会回传到浏览器；密钥框留空表示保持原密钥，勾选清除选项可删除已保存密钥。保存、取消或空闲 10 分钟（`--idle-timeout <秒>`）后服务自动优雅退出。
+命令会在 `127.0.0.1` 随机空闲端口启动临时页面，打印带一次性随机 token 的本地链接并尝试打开默认浏览器（加 `--no-open` 可仅打印链接）。使用分段按钮切换 Grok Imagine 和 OpenAI 兼容服务，页面只显示当前服务商的配置，点击「保存并退出」会保存两组修改。
+
+可在页面中填写 Base URL、API Key、模型、Grok 返回格式和超时。点击输出目录或日志文件旁的「选择」可打开系统对话框，对话框不可用时仍可手动输入路径。已保存的密钥不会回传到浏览器，密钥框留空表示保留原密钥，勾选清除选项可删除已保存密钥。
+
+点击「保存并退出」或「取消并退出」，或空闲 10 分钟（`--idle-timeout <秒>`）后，服务自动退出。
 
 ## 使用示例
 
@@ -211,6 +215,7 @@ node scripts/generate_image.mjs --image "/path/to/source.png" --prompt "把背�
 
 - xAI Grok Imagine API 与 OpenAI 兼容生图接口均通过 HTTPS 远程调用，未捆绑进本项目。
 - Web 配置页使用操作系统自带的浏览器打开程序（`xdg-open`、`open` 或 `cmd start`），未捆绑。
+- 「选择」在 Windows 上调用 PowerShell 和 Windows Forms，在 macOS 上调用 `osascript`，在 Linux 桌面上优先调用 `zenity`，其次是 `kdialog`。
 
 详见 [NOTICE](NOTICE) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
