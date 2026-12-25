@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#configuration">Configuration</a> · <a href="#usage">Usage</a> · <a href="#security-boundaries-and-notes">Security</a> · <a href="#docs">Docs</a>
+  <a href="https://agent-image-gen.timeroar.com/en/">Website</a> · <a href="#features">Features</a> · <a href="#install">Install</a> · <a href="#configuration">Configuration</a> · <a href="#usage">Usage</a> · <a href="#security-boundaries-and-notes">Security</a> · <a href="#docs">Docs</a>
 </p>
 
 agent-image-gen is a zero-dependency image generation skill for AI Agents such as Codex. It generates images from text and edits supplied images through **Grok Imagine** or any **OpenAI-compatible** Images API, and it can be configured **directly in the chat** or through a **one-click temporary local Web page**, so you never have to edit `.env` by hand.

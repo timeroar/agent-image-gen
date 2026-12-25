@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="#功能特点">功能</a> · <a href="#安装">安装</a> · <a href="#配置方式">配置</a> · <a href="#使用示例">使用</a> · <a href="#安全边界与注意事项">安全</a> · <a href="#项目文档">文档</a>
+  <a href="https://agent-image-gen.timeroar.com/">官网</a> · <a href="#功能特点">功能</a> · <a href="#安装">安装</a> · <a href="#配置方式">配置</a> · <a href="#使用示例">使用</a> · <a href="#安全边界与注意事项">安全</a> · <a href="#项目文档">文档</a>
 </p>
 
 agent-image-gen 是零依赖的 AI Agent（如 Codex）通用生图技能插件，支持通过 **Grok Imagine** 或任意 **OpenAI 兼容** 生图接口完成文生图与图改图。支持**在聊天内直接配置与校验**，以及**一键拉起临时本地 Web 配置页**，无需手工编辑 `.env` 文件。
